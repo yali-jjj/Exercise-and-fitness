@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运动健身穿搭 · 能量补给站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(145deg, #f6f1eb 0%, #e7ddd3 100%);
+            min-height: 100vh;
+            color: #2e241e;
+            padding: 28px 18px;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* 用户信息栏 */
+        .user-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .user-welcome {
+            color: #4a3a2f;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: #f4ece4;
+            border: 1px solid #dcc9ba;
+            color: #7b6450;
+            padding: 5px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #e9ddd0;
+            color: #2e241e;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 36px -14px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
+            margin-bottom: 18px;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title-wrap h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #1e293b;
+            background: none;
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: initial;
+        }
+
+        .title-wrap p {
+            font-size: 0.92rem;
+            color: #7a6656;
+            margin-top: 8px;
+        }
+
+        .badge {
+            background: #2b241f;
+            color: #efe2d8;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .toolbar {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sub-toolbar {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #e9ddd0;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tool-btn, .sub-tool-btn {
+            border: none;
+            background: #ebdfd3;
+            color: #4a3a2f;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sub-tool-btn {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            background: #f4ece4;
+            color: #7b6450;
+        }
+
+        .tool-btn.active, .sub-tool-btn.active {
+            background: #0891b2;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(8, 145, 178, 0.35);
+        }
+
+        .tool-btn:hover:not(.active), .sub-tool-btn:hover:not(.active) {
+            transform: translateY(-1px);
+            background: #e5d5c5;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .outfit-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 18px 16px;
+            box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.2), inset 0 0 0 1px #f2e9df;
+            display: flex;
+            flex-direction: column;
+            min-height: 210px;
+            transition: transform 0.2s ease;
+        }
+
+        .outfit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .outfit-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .role-tag {
+            font-size: 0.72rem;
+            background: #f4ece4;
+            color: #7b6450;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .outfit-icon {
+            font-size: 1.6rem;
+        }
+
+        .outfit-title {
+            font-weight: 700;
+            font-size: 1.02rem;
+            margin-bottom: 8px;
+            color: #2e241e;
+        }
+
+        .outfit-detail {
+            color: #5e4c3d;
+            line-height: 1.5;
+            font-size: 0.87rem;
+            margin-bottom: 10px;
+            flex: 1;
+        }
+
+        .outfit-note {
+            font-size: 0.78rem;
+            color: #9d7f66;
+            border-top: 1px dashed #e9ddd0;
+            padding-top: 8px;
+            font-style: italic;
+        }
+
+        .tips-card {
+            margin-top: 16px;
+            background: #2b241f;
+            color: #ebddd0;
+            border-radius: 30px;
+            padding: 18px 18px 16px;
+        }
+
+        .tips-card h2 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #efe2d8;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 14px;
+            list-style: none;
+        }
+
+        .tips-list li {
+            font-size: 0.84rem;
+            line-height: 1.45;
+            color: #dcc9ba;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .tips-list li::before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            color: #0891b2;
+        }
+
+        .foot-nav {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #8c7461;
+        }
+
+        .foot-nav a {
+            color: #7d5c42;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media (max-width: 860px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 580px) {
+            .hero-card {
+                padding: 24px 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <!-- 用户信息栏 -->
+        <div class="user-bar" id="userBar">
+            <span class="user-welcome" id="welcomeMsg">加载中...</span>
+            <button class="logout-btn" id="logoutBtn">退出登录</button>
+        </div>
+
+        <section class="hero-card">
+            <div class="hero-top">
+                <div class="title-wrap">
+                    <h1>🏃‍♂️ 运动健身 · 能量补给站</h1>
+                    <p>为你推荐最硬核的专业运动装备，助你突破极限，型动全场</p>
+                </div>
+                <span class="badge">Performance First</span>
+            </div>
+            <div class="toolbar" id="filterBar">
+                <button class="tool-btn active" data-filter="all">全部装备</button>
+                <button class="tool-btn" data-filter="running">专业跑步</button>
+                <button class="tool-btn" data-filter="training">健身训练</button>
+                <button class="tool-btn" data-filter="ball">球类实战</button>
+            </div>
+            <div class="sub-toolbar" id="subFilterBar" style="display: none;">
+                <button class="sub-tool-btn active" data-subfilter="all">全部球类</button>
+                <button class="sub-tool-btn" data-subfilter="basketball">篮球</button>
+                <button class="sub-tool-btn" data-subfilter="badminton">羽毛球</button>
+            </div>
+        </section>
+
+        <section class="grid" id="outfitGrid">
+            <article class="outfit-card" data-group="running">
+                <div class="outfit-head">
+                    <span class="role-tag">专业跑步</span>
+                    <span class="outfit-icon">👟</span>
+                </div>
+                <div class="outfit-title">特步 160X 5.0 PRO · 破速利器</div>
+                <div class="outfit-detail">竞速碳板跑鞋 + 跑步压缩衣 + 速干短裤 + 专业导汗带</div>
+                <div class="outfit-note">关键词：马拉松、全掌碳板、极致回弹</div>
+            </article>
+
+            <article class="outfit-card" data-group="training">
+                <div class="outfit-head">
+                    <span class="role-tag">健身训练</span>
+                    <span class="outfit-icon">🏋️‍♂️</span>
+                </div>
+                <div class="outfit-title">安踏 冠军系列 · 综合型动</div>
+                <div class="outfit-detail">冠军款高弹紧身衣 + 综训长裤 + 安踏水泥杀手训练鞋</div>
+                <div class="outfit-note">关键词：力量训练、透气排汗、稳定支撑</div>
+            </article>
+
+            <article class="outfit-card" data-group="ball" data-subgroup="basketball">
+                <div class="outfit-head">
+                    <span class="role-tag">篮球</span>
+                    <span class="outfit-icon">🏀</span>
+                </div>
+                <div class="outfit-title">安踏 狂潮 5 · 街霸必备</div>
+                <div class="outfit-detail">实战篮球袜 + 宽松篮球短裤 + 狂潮5实战鞋 + 护踝套装</div>
+                <div class="outfit-note">关键词：水泥地克星、强力包裹、实战之王</div>
+            </article>
+
+            <article class="outfit-card" data-group="ball" data-subgroup="badminton">
+                <div class="outfit-head">
+                    <span class="role-tag">羽毛球</span>
+                    <span class="outfit-icon">🏸</span>
+                </div>
+                <div class="outfit-title">尤尼克斯 天斧 100ZZ · 进攻之巅</div>
+                <div class="outfit-detail">Astrox 100ZZ 拍 + 尤尼克斯 65Z3 鞋 + 专业速干服</div>
+                <div class="outfit-note">关键词：暴力进攻、顶级性能、天斧系列</div>
+            </article>
+
+            <article class="outfit-card" data-group="running">
+                <div class="outfit-head">
+                    <span class="role-tag">专业跑步</span>
+                    <span class="outfit-icon">💨</span>
+                </div>
+                <div class="outfit-title">安踏 C202 5代 · 稳定输出</div>
+                <div class="outfit-detail">C202 旗舰跑鞋 + 轻盈防风衣 + 抽绳运动裤</div>
+                <div class="outfit-note">关键词：日常慢跑、舒适包裹、长距离</div>
+            </article>
+
+            <article class="outfit-card" data-group="training">
+                <div class="outfit-head">
+                    <span class="role-tag">健身训练</span>
+                    <span class="outfit-icon">⚡</span>
+                </div>
+                <div class="outfit-title">特步 减震旋 · 动能无限</div>
+                <div class="outfit-detail">减震旋跑鞋 + 连帽卫衣 + 束脚卫裤 + 智能心率带</div>
+                <div class="outfit-note">关键词：有氧运动、轻盈缓震、日常运动</div>
+            </article>
+
+            <article class="outfit-card" data-group="ball" data-subgroup="basketball">
+                <div class="outfit-head">
+                    <span class="role-tag">篮球</span>
+                    <span class="outfit-icon">🔥</span>
+                </div>
+                <div class="outfit-title">特步 游云 · 掌控全场</div>
+                <div class="outfit-detail">游云系列篮球鞋 + 个性篮球球衣 + 膝盖保护带</div>
+                <div class="outfit-note">关键词：灵活性、性价比、个性涂鸦</div>
+            </article>
+
+            <article class="outfit-card" data-group="ball" data-subgroup="badminton">
+                <div class="outfit-head">
+                    <span class="role-tag">羽毛球</span>
+                    <span class="outfit-icon">⚡</span>
+                </div>
+                <div class="outfit-title">威克多 极速 12 II · 连贯致胜</div>
+                <div class="outfit-detail">JS-12 II 拍 + 威克多 P9200 鞋 + 专业羽球袜</div>
+                <div class="outfit-note">关键词：极速连贯、速度型、威克多系列</div>
+            </article>
+
+            <article class="outfit-card" data-group="running">
+                <div class="outfit-head">
+                    <span class="role-tag">专业跑步</span>
+                    <span class="outfit-icon">🌟</span>
+                </div>
+                <div class="outfit-title">特步 260X · 全能进阶</div>
+                <div class="outfit-detail">260X 碳板跑鞋 + 紧身跑步背心 + 分体式短裤 + 导汗头带</div>
+                <div class="outfit-note">关键词：进阶训练、高回弹、轻量化</div>
+            </article>
+
+            <article class="outfit-card" data-group="training">
+                <div class="outfit-head">
+                    <span class="role-tag">健身训练</span>
+                    <span class="outfit-icon">🔋</span>
+                </div>
+                <div class="outfit-title">安踏 马赫 4 · 速度爆发</div>
+                <div class="outfit-detail">马赫4训练鞋 + 速干排汗T恤 + 综训五分裤 + 运动止汗带</div>
+                <div class="outfit-note">关键词：体考神器、爆发力、抓地力强</div>
+            </article>
+
+            <article class="outfit-card" data-group="ball" data-subgroup="basketball">
+                <div class="outfit-head">
+                    <span class="role-tag">篮球</span>
+                    <span class="outfit-icon">🛡️</span>
+                </div>
+                <div class="outfit-title">安踏 要疯系列 · 韧性实战</div>
+                <div class="outfit-detail">要疯实战鞋 + 品牌联名篮球套装 + 护肘 + 加厚实战袜</div>
+                <div class="outfit-note">关键词：外场耐磨、强保护、热血实战</div>
+            </article>
+
+            <article class="outfit-card" data-group="ball" data-subgroup="badminton">
+                <div class="outfit-head">
+                    <span class="role-tag">羽毛球</span>
+                    <span class="outfit-icon">🏹</span>
+                </div>
+                <div class="outfit-title">李宁 雷霆 80 · 巅峰进攻</div>
+                <div class="outfit-detail">Axforce 80 拍 + 李宁 贴地飞行 鞋 + 运动紧身衣</div>
+                <div class="outfit-note">关键词：暴力美学、谌龙同款、进攻核心</div>
+            </article>
+
+            <article class="outfit-card" data-group="running">
+                <div class="outfit-head">
+                    <span class="role-tag">专业跑步</span>
+                    <span class="outfit-icon">🛣️</span>
+                </div>
+                <div class="outfit-title">特步 两千公里 · 耐力之选</div>
+                <div class="outfit-detail">两千公里慢跑鞋 + 反光运动外套 + 压力长裤 + 运动腰包</div>
+                <div class="outfit-note">关键词：长距离耐磨、足弓支撑、夜跑安全</div>
+            </article>
+        </section>
+
+        <section class="tips-card">
+            <h2>✅ 运动穿搭指南</h2>
+            <ul class="tips-list">
+                <li>根据运动强度选择缓震等级，保护膝盖是第一要素。</li>
+                <li>拒绝纯棉，首选专业速干面料（如安踏 A-CHILL 系列）。</li>
+                <li>跑鞋建议买大半码，为脚部充血预留空间。</li>
+                <li>不同品牌的尺码可能有差异，建议实测脚长再下单。</li>
+            </ul>
+        </section>
+
+        <div class="foot-nav">
+            获取更多装备资讯：<a href="#">官方旗舰店</a> | 返回主页：<a href="index.html">今日穿搭决策器</a>
+        </div>
+    </main>
+
+    <script>
+        const filterButtons = Array.from(document.querySelectorAll('#filterBar .tool-btn'));
+        const subFilterButtons = Array.from(document.querySelectorAll('#subFilterBar .sub-tool-btn'));
+        const cards = Array.from(document.querySelectorAll('#outfitGrid .outfit-card'));
+        const subFilterBar = document.getElementById('subFilterBar');
+
+        let currentMainFilter = 'all';
+        let currentSubFilter = 'all';
+
+        function updateFilter() {
+            cards.forEach((card) => {
+                const group = card.dataset.group;
+                const subgroup = card.dataset.subgroup;
+
+                let visible = false;
+                if (currentMainFilter === 'all') {
+                    visible = true;
+                } else if (group === currentMainFilter) {
+                    if (currentMainFilter === 'ball') {
+                        visible = currentSubFilter === 'all' || subgroup === currentSubFilter;
+                    } else {
+                        visible = true;
+                    }
+                }
+                card.style.display = visible ? 'flex' : 'none';
+            });
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                currentMainFilter = button.dataset.filter;
+                
+                // 更新主按钮激活状态
+                filterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+                
+                // 处理二级菜单显示/隐藏
+                if (currentMainFilter === 'ball') {
+                    subFilterBar.style.display = 'flex';
+                } else {
+                    subFilterBar.style.display = 'none';
+                }
+
+                // 切换主分类时重置二级分类为“全部”
+                currentSubFilter = 'all';
+                subFilterButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.subfilter === 'all'));
+
+                updateFilter();
+            });
+        });
+
+        subFilterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                currentSubFilter = button.dataset.subfilter;
+                
+                // 更新二级按钮激活状态
+                subFilterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+                
+                updateFilter();
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日穿搭决策器 | 随机搭配助手</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div style="width:100%; max-width:600px; margin:0 auto;">
+        <!-- 用户信息栏 -->
+        <div class="user-bar" id="userBar">
+            <span class="user-welcome" id="welcomeMsg">加载中...</span>
+            <button class="logout-btn" id="logoutBtn">退出登录</button>
+        </div>
+
+        <div class="card">
+            <h1>🧥 今日穿搭决策器</h1>
+            <div class="sub">✨ 专治选择困难 · 一键生成灵感 ✨</div>
+
+            <!-- 穿搭展示区 -->
+            <div class="outfit-showcase">
+                <div class="outfit-icon">👔 👖 👟</div>
+                <div class="outfit-detail" id="outfitText">雾蓝衬衫 + 卡其休闲裤 + 小白鞋</div>
+                <div class="detail-note" id="outfitNote">🍃 清爽简约，适合日常通勤/约会</div>
+            </div>
+
+            <!-- 随机按钮 -->
+            <button class="randomize-btn" id="randomBtn">🎲 换一套搭配 🎲</button>
+
+            <!-- 场景辅助模块 -->
+            <div class="scene-section">
+                <div class="scene-title">根据场景挑选搭配</div>
+                <div class="scene-buttons" id="sceneContainer">
+                    <button class="scene-btn" data-scene="daily">日常通勤</button>
+                    <button class="scene-btn" data-scene="interview">面试/职场</button>
+                    <button class="scene-btn" data-scene="date">约会/聚会</button>
+                    <button class="scene-btn" data-scene="sport">运动健身</button>
+                </div>
+            </div>
+            <footer>点击按钮随机生成 | 支持场景筛选</footer>
+        </div>
+    </div>
+
+    <!-- 引入auth.js -->
+    <script src="auth.js"></script>
+
+    <script>
+        // ========== 页面保护：未登录跳转到login.html ==========
+        if (!protectPage('login.html')) {
+            // 如果未登录，protectPage会跳转，后续代码不执行
+        }
+
+        // ========== 穿搭数据库 ==========
+        const outfitsLibrary = [
+            { id: 0, top: "纯棉白T", bottom: "水洗蓝牛仔裤", shoes: "小白鞋", note: "清爽简约，适合日常通勤", scene: "daily" },
+            { id: 1, top: "雾蓝衬衫", bottom: "卡其休闲裤", shoes: "乐福鞋", note: "文艺知性，约会或咖啡厅首选", scene: "date" },
+            { id: 2, top: "黑色西装外套", bottom: "灰色西裤", shoes: "牛津鞋", note: "干练专业，面试/职场必备", scene: "interview" },
+            { id: 3, top: "条纹Polo衫", bottom: "白色休闲短裤", shoes: "帆布鞋", note: "活力阳光，周末出游很上镜", scene: "daily" },
+            { id: 4, top: "米色针织衫", bottom: "深棕阔腿裤", shoes: "马丁靴", note: "温柔气质，秋日通勤满分", scene: "daily" },
+            { id: 5, top: "深蓝条纹衬衫", bottom: "修身黑西裤", shoes: "德比鞋", note: "稳重专业，商务场合得体", scene: "interview" },
+            { id: 6, top: "酒红色卫衣", bottom: "破洞牛仔裤", shoes: "运动鞋", note: "休闲街头风，聚会焦点", scene: "date" },
+            { id: 7, top: "灰色圆领毛衣", bottom: "藏蓝色休闲裤", shoes: "切尔西靴", note: "温暖儒雅，日常通勤舒适", scene: "daily" },
+            { id: 8, top: "白色亚麻衬衫", bottom: "卡其短裤", shoes: "草编鞋", note: "夏日度假风，清爽宜人", scene: "daily" },
+            { id: 9, top: "浅灰马甲+白衬衫", bottom: "深灰西裤", shoes: "布洛克鞋", note: "绅士雅痞，面试/派对皆宜", scene: "interview" },
+            { id: 10, top: "黑色皮夹克", bottom: "紧身黑牛仔裤", shoes: "马丁靴", note: "酷飒摇滚风，约会吸睛", scene: "date" },
+            { id: 11, top: "蓝色牛仔外套", bottom: "灰色运动裤", shoes: "老爹鞋", note: "混搭运动风，休闲舒适", scene: "daily" }
+        ];
+
+        let currentScene = "all";
+
+        // ========== 显示用户信息 ==========
+        function displayUserInfo() {
+            const user = getCurrentUser();
+            const welcomeMsg = document.getElementById('welcomeMsg');
+            if (user && user.username) {
+                welcomeMsg.innerHTML = `👋 欢迎回来，${user.username}`;
+            } else {
+                welcomeMsg.innerHTML = `👋 欢迎回来，时尚达人`;
+            }
+        }
+
+        // ========== 退出登录 ==========
+        function setupLogout() {
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    if (confirm('确定要退出登录吗？')) {
+                        logout();
+                        window.location.href = 'login.html';
+                    }
+                });
+            }
+        }
+
+        // ========== 根据场景筛选穿搭 ==========
+        function filterOutfitsByScene(scene) {
+            if (scene === "all") return [...outfitsLibrary];
+            return outfitsLibrary.filter(item => item.scene === scene);
+        }
+
+        // ========== 生成随机穿搭 ==========
+        function generateRandomOutfit() {
+            const filtered = filterOutfitsByScene(currentScene);
+            if (filtered.length === 0) {
+                // 如果没有匹配的，使用全部
+                const allOutfits = [...outfitsLibrary];
+                const randomIndex = Math.floor(Math.random() * allOutfits.length);
+                const outfit = allOutfits[randomIndex];
+                updateOutfitDisplay(outfit);
+                return;
+            }
+            const randomIndex = Math.floor(Math.random() * filtered.length);
+            const outfit = filtered[randomIndex];
+            updateOutfitDisplay(outfit);
+        }
+
+        // ========== 更新页面显示 ==========
+        function updateOutfitDisplay(outfit) {
+            const outfitText = document.getElementById('outfitText');
+            const outfitNote = document.getElementById('outfitNote');
+            outfitText.innerHTML = `${outfit.top} + ${outfit.bottom} + ${outfit.shoes}`;
+            outfitNote.innerHTML = outfit.note;
+        }
+
+        // ========== 场景按钮激活样式 ==========
+        function setActiveSceneButton(scene) {
+            document.querySelectorAll('.scene-btn').forEach(btn => {
+                const btnScene = btn.getAttribute('data-scene');
+                if (btnScene === scene) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // ========== 切换场景 ==========
+        function switchScene(scene) {
+            if (scene === 'interview' || scene === 'sport') {
+                window.location.href = 'interview-outfits.html';
+                return;
+            }
+            currentScene = scene;
+            setActiveSceneButton(scene);
+            generateRandomOutfit();
+        }
+
+        // ========== 初始化场景按钮 ==========
+        function initSceneButtons() {
+            const sceneContainer = document.getElementById('sceneContainer');
+            if (!sceneContainer) return;
+            
+            const buttons = sceneContainer.querySelectorAll('.scene-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const scene = btn.getAttribute('data-scene');
+                    switchScene(scene);
+                });
+            });
+            
+            // 默认激活"全部风格"
+            setActiveSceneButton('all');
+        }
+
+        // ========== 随机按钮事件 ==========
+        function initRandomButton() {
+            const randomBtn = document.getElementById('randomBtn');
+            if (randomBtn) {
+                randomBtn.addEventListener('click', generateRandomOutfit);
+            }
+        }
+
+        // ========== 页面初始化 ==========
+        function init() {
+            displayUserInfo();
+            setupLogout();
+            initSceneButtons();
+            initRandomButton();
+            generateRandomOutfit(); // 生成第一套穿搭
+        }
+
+        // 开始初始化
+        init();
+    </script>
+</body>
+</html>

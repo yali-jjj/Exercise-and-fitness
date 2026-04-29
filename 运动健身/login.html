@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>我的衣橱 · 授权登录</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+  <div class="auth-container">
+    <!-- 登录卡片 -->
+    <div id="loginPage" class="card page page-visible">
+      <div class="brand-header">
+        <div class="logo-icon"><i class="fas fa-wardrobe"></i> <i class="fas fa-hanger"></i></div>
+        <h1>我的衣橱</h1>
+        <p>FREE & ELEGANT · 免费衣橱空间</p>
+        <div class="decor-dot"></div>
+      </div>
+      <div class="form-wrapper">
+        <div class="welcome-text">欢迎回来</div>
+        <div class="sub-text">登录即可管理你的每日穿搭</div>
+        <form id="loginForm">
+          <div class="input-group">
+            <div class="input-label"><i class="fas fa-envelope"></i><span>电子邮箱 / 手机号</span></div>
+            <input type="text" id="loginEmail" class="input-field" placeholder="your@wardrobe.com 或 手机号"
+              autocomplete="username">
+          </div>
+          <div class="input-group">
+            <div class="input-label"><i class="fas fa-lock"></i><span>密码</span></div>
+            <div class="password-wrapper">
+              <input type="password" id="loginPassword" class="input-field" placeholder="请输入密码"
+                autocomplete="current-password">
+              <button type="button" class="toggle-password" data-target="loginPassword" aria-label="显示/隐藏密码">
+                <i class="far fa-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="options">
+            <label class="checkbox"><input type="checkbox" id="rememberCheck"> <span>记住登录状态</span></label>
+            <a href="#" class="forgot-link" id="forgotPwdLink">忘记密码?</a>
+          </div>
+          <button type="submit" class="login-btn" id="loginButton"><span>登 录</span> <i
+              class="fas fa-arrow-right"></i></button>
+        </form>
+        <div class="divider"><span>社交账号快捷登录</span></div>
+        <div class="social-login">
+          <div class="social-icon" id="wechatLoginBtn"><i class="fab fa-weixin"></i></div>
+          <div class="social-icon" id="qqLoginBtn"><i class="fab fa-qq"></i></div>
+        </div>
+        <div class="signup-prompt">还没有衣橱账号？<a class="signup-link" id="gotoRegisterBtn">立即注册</a><span
+            style="margin-left:6px;">🎀 免费使用</span></div>
+        <div class="free-badge"><i class="fas fa-check-circle"></i> 完全免费 · 无会员限制</div>
+      </div>
+    </div>
+
+    <!-- 注册卡片 -->
+    <div id="registerPage" class="card page page-hidden">
+      <div class="brand-header">
+        <div class="logo-icon"><i class="fas fa-wardrobe"></i> <i class="fas fa-user-plus"></i></div>
+        <h1>创建衣橱账号</h1>
+        <p>免费注册 · 开启专属风尚</p>
+      </div>
+      <div class="form-wrapper">
+        <div class="welcome-text">加入衣橱</div>
+        <div class="sub-text">填写信息，免费拥有个人数字衣橱</div>
+        <form id="registerForm">
+          <div class="input-group">
+            <div class="input-label"><i class="fas fa-user"></i><span>用户名</span></div><input type="text"
+              id="regUsername" class="input-field" placeholder="昵称/时尚代号">
+          </div>
+          <div class="input-group">
+            <div class="input-label"><i class="fas fa-envelope"></i><span>电子邮箱/手机号</span></div><input type="text"
+              id="regEmail" class="input-field" placeholder="your@wardrobe.com 或 手机号">
+          </div>
+          <div class="input-group">
+            <div class="input-label"><i class="fas fa-lock"></i><span>设置密码</span></div>
+            <div class="password-wrapper">
+              <input type="password" id="regPassword" class="input-field" placeholder="至少4位字符">
+              <button type="button" class="toggle-password" data-target="regPassword" aria-label="显示/隐藏密码">
+                <i class="far fa-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="input-group">
+            <div class="input-label"><i class="fas fa-check-circle"></i><span>确认密码</span></div>
+            <div class="password-wrapper">
+              <input type="password" id="regConfirmPwd" class="input-field" placeholder="再次输入密码">
+              <button type="button" class="toggle-password" data-target="regConfirmPwd" aria-label="显示/隐藏密码">
+                <i class="far fa-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="register-btn" id="registerSubmitBtn"><span>免费注册</span> <i
+              class="fas fa-user-plus"></i></button>
+        </form>
+        <div class="divider"><span>社交账号快捷注册</span></div>
+        <div class="social-login">
+          <div class="social-icon" id="wechatRegBtn"><i class="fab fa-weixin"></i></div>
+          <div class="social-icon" id="qqRegBtn"><i class="fab fa-qq"></i></div>
+        </div>
+        <div class="login-prompt">已有账号？<a class="login-link" id="gotoLoginBtn">返回登录</a><span style="margin-left:6px;">✨
+            永久免费</span></div>
+        <div class="free-badge"><i class="fas fa-gem"></i> 注册即享无限衣橱空间</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 授权模拟弹窗（微信/QQ 通用授权同意界面） -->
+  <div id="authModal" class="modal-overlay">
+    <div class="auth-modal">
+      <div class="modal-header">
+        <i id="modalIcon" class="fab fa-weixin"></i>
+        <h3 id="modalTitle">微信授权</h3>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc">“我的衣橱” 想要获取</p>
+        <div class="permission-list">
+          <div><i class="fas fa-user-circle"></i> 你的公开信息（昵称、头像）</div>
+          <div><i class="fas fa-address-card"></i> 衣橱账号绑定权限</div>
+          <div><i class="fas fa-calendar-alt"></i> 用于快捷登录管理穿搭</div>
+        </div>
+        <div class="modal-buttons">
+          <button class="btn-deny" id="denyAuthBtn">拒绝</button>
+          <button class="btn-allow" id="allowAuthBtn">同意授权</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"><i class="fas fa-spinner"></i> 正在跳转至衣橱主页...</div>
+  </div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <!--引入auth.js-->
+  <script src="auth.js"></script>
+
+  <script>
+    (function () {
+      // ========== 如果已登录，直接跳转到穿搭页 ==========
+      if (redirectIfLoggedIn('index.html')) return;
+
+      // ========== 密码显示切换 ==========
+      function initPasswordToggles() {
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (input) {
+              const type = input.type === 'password' ? 'text' : 'password';
+              input.type = type;
+              const icon = this.querySelector('i');
+              if (icon) {
+                icon.classList.toggle('fa-eye-slash');
+                icon.classList.toggle('fa-eye');
+              }
+            }
+          });
+        });
+      }
+
+      // ========== DOM 元素 ==========
+      const loginPage = document.getElementById('loginPage');
+      const registerPage = document.getElementById('registerPage');
+      const gotoRegister = document.getElementById('gotoRegisterBtn');
+      const gotoLogin = document.getElementById('gotoLoginBtn');
+      const authModal = document.getElementById('authModal');
+      const modalIcon = document.getElementById('modalIcon');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const denyBtn = document.getElementById('denyAuthBtn');
+      const allowBtn = document.getElementById('allowAuthBtn');
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      const toastMsgDiv = document.getElementById('toastMsg');
+
+      let pendingSocialCallback = null;
+
+      // ========== 提示消息 ==========
+      function showMessage(text, isError = false) {
+        const toast = toastMsgDiv;
+        toast.textContent = text;
+        toast.classList.add('show');
+        toast.style.background = isError ? "rgba(170,90,70,0.94)" : "rgba(43,36,31,0.94)";
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      // ========== 页面切换 ==========
+      function showRegisterPage() {
+        loginPage.classList.add('page-hidden');
+        loginPage.classList.remove('page-visible');
+        registerPage.classList.add('page-visible');
+        registerPage.classList.remove('page-hidden');
+      }
+      
+      function showLoginPage() {
+        registerPage.classList.add('page-hidden');
+        registerPage.classList.remove('page-visible');
+        loginPage.classList.add('page-visible');
+        loginPage.classList.remove('page-hidden');
+      }
+
+      gotoRegister?.addEventListener('click', (e) => { e.preventDefault(); showRegisterPage(); });
+      gotoLogin?.addEventListener('click', (e) => { e.preventDefault(); showLoginPage(); });
+
+      // ========== 授权弹窗 ==========
+      function openAuthModal(platform, callback) {
+        if (platform === 'wechat') {
+          modalIcon.className = 'fab fa-weixin';
+          modalTitle.innerText = '微信授权';
+          modalDesc.innerText = '"我的衣橱" 申请使用微信登录，需要你授权同意';
+        } else {
+          modalIcon.className = 'fab fa-qq';
+          modalTitle.innerText = 'QQ授权';
+          modalDesc.innerText = '"我的衣橱" 申请使用QQ登录，需要你授权同意';
+        }
+        pendingSocialCallback = callback;
+        authModal.classList.add('active');
+      }
+      
+      function closeModal() { authModal.classList.remove('active'); pendingSocialCallback = null; }
+      
+      function redirectToWardrobeHome() {
+        loadingOverlay.classList.add('active');
+        setTimeout(() => {
+          loadingOverlay.classList.remove('active');
+          window.location.href = 'index.html';
+        }, 800);
+      }
+
+      denyBtn?.addEventListener('click', () => { closeModal(); showMessage("已拒绝授权，无法使用微信/QQ登录", true); });
+      allowBtn?.addEventListener('click', () => {
+        const callback = pendingSocialCallback;
+        closeModal();
+        if (callback) callback();
+        else redirectToWardrobeHome();
+      });
+
+      // ========== 社交登录 ==========
+      function socialLoginWithAuth(platform) {
+        openAuthModal(platform, () => {
+          const result = socialLogin(platform);
+          if (result.success) {
+            showMessage(result.message, false);
+            redirectToWardrobeHome();
+          } else {
+            showMessage("授权失败", true);
+          }
+        });
+      }
+
+      document.getElementById('wechatLoginBtn')?.addEventListener('click', () => socialLoginWithAuth('wechat'));
+      document.getElementById('qqLoginBtn')?.addEventListener('click', () => socialLoginWithAuth('qq'));
+      document.getElementById('wechatRegBtn')?.addEventListener('click', () => socialLoginWithAuth('wechat'));
+      document.getElementById('qqRegBtn')?.addEventListener('click', () => socialLoginWithAuth('qq'));
+
+      // ========== 普通登录 ==========
+      const loginForm = document.getElementById('loginForm');
+      const loginEmail = document.getElementById('loginEmail');
+      const loginPwd = document.getElementById('loginPassword');
+      const rememberCheck = document.getElementById('rememberCheck');
+
+      // 加载记住的邮箱
+      const savedEmail = getSavedEmail();
+      if (savedEmail) {
+        loginEmail.value = savedEmail;
+        if (rememberCheck) rememberCheck.checked = true;
+      }
+
+      async function handleLogin(e) {
+        e.preventDefault();
+        const account = loginEmail.value.trim();
+        const pwd = loginPwd.value;
+        const btn = document.getElementById('loginButton');
+        const orig = btn.innerHTML;
+        
+        btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> 登录中...';
+        btn.disabled = true;
+        
+        const result = login(account, pwd, rememberCheck?.checked || false);
+        
+        if (result.success) {
+          showMessage("登录成功，即将跳转", false);
+          setTimeout(() => { redirectToWardrobeHome(); }, 800);
+        } else {
+          showMessage(result.message, true);
+          btn.innerHTML = orig;
+          btn.disabled = false;
+        }
+      }
+      loginForm?.addEventListener('submit', handleLogin);
+
+      document.getElementById('forgotPwdLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("密码重置指引已发送（免费衣橱演示）", false);
+      });
+
+      // ========== 注册 ==========
+      const regForm = document.getElementById('registerForm');
+      const regUsername = document.getElementById('regUsername');
+      const regEmail = document.getElementById('regEmail');
+      const regPassword = document.getElementById('regPassword');
+      const regConfirm = document.getElementById('regConfirmPwd');
+
+      async function handleRegister(e) {
+        e.preventDefault();
+        const username = regUsername.value.trim();
+        const account = regEmail.value.trim();
+        const pwd = regPassword.value;
+        const confirm = regConfirm.value;
+        const btn = document.getElementById('registerSubmitBtn');
+        const orig = btn.innerHTML;
+        
+        if (!username) { showMessage("请填写用户名", true); return; }
+        if (!account) { showMessage("请填写邮箱或手机号", true); return; }
+        if (!pwd || pwd.length < 4) { showMessage("密码至少4位", true); return; }
+        if (pwd !== confirm) { showMessage("两次密码不一致", true); return; }
+        
+        btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> 注册中...';
+        btn.disabled = true;
+        
+        const regResult = register(username, account, pwd, confirm);
+        
+        if (regResult.success) {
+          showMessage(regResult.message, false);
+          setTimeout(() => {
+            showLoginPage();
+            loginEmail.value = account;
+            showMessage("注册成功，请登录", false);
+          }, 1200);
+        } else {
+          showMessage(regResult.message, true);
+        }
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      }
+      regForm?.addEventListener('submit', handleRegister);
+
+      // 输入框智能模式
+      function isPhoneNumber(v) { return /^1[3-9]\d{9}$/.test(v.trim().replace(/\s/g, '')); }
+      function adjustInputMode(el) {
+        if (!el) return;
+        let val = el.value;
+        if (isPhoneNumber(val)) el.setAttribute('inputmode', 'numeric');
+        else el.setAttribute('inputmode', 'email');
+        if (!val.trim()) el.setAttribute('inputmode', 'email');
+      }
+      [loginEmail, regEmail].forEach(inp => {
+        if (inp) {
+          inp.addEventListener('input', () => adjustInputMode(inp));
+          adjustInputMode(inp);
+        }
+      });
+
+      initPasswordToggles();
+    })();
+  </script>
+</body>
+
+</html>
